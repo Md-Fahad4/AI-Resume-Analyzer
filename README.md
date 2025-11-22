@@ -1,128 +1,368 @@
-# AI-Resume-Analyzer
-A multi-agent AI system that analyzes resumes, scores them, matches them to job descriptions, and generates suggestions. actionable improvement
-AI Resume Analyzer + Job Match — Capstone Project
-Project Summary
+### Problem Statement -- the problem you're trying to solve, and why you think it's an important or interesting problem to solve
 
-A multi-agent AI system that automates the resume optimization workflow:
+In today’s competitive job market, candidates face several challenges:
 
-Extracts structured information from resumes (skills, experience, education).
+Unoptimized Resumes: Many resumes fail to pass through ATS (Applicant Tracking Systems) due to poor formatting, missing keywords, or inadequate skill representation.
 
-Scores resumes against job descriptions and highlights missing skills.
+Time-Consuming Manual Review: Evaluating resumes for skill coverage, experience, and relevance to a job posting takes hours for both candidates and recruiters.
 
-Provides actionable suggestions to improve resumes.
+Resume-Job Mismatch: Candidates often do not know which parts of their resume align with a job description, leading to missed opportunities.
 
-Built with Python backend using Google Gemini (or any LLM) for reasoning.
+Lack of Actionable Guidance: Even when a resume is reviewed, candidates rarely receive clear suggestions for improvement or skill enhancement.
 
-Outputs are clean JSON, match scores, and improvement suggestions.
+### Why agents? -- Why are agents the right solution to this problem
 
-Problem Statement
+Agents are ideal because they allow modular, specialized handling of each task: one extracts resume data, another parses it, a third matches it to job descriptions, and another suggests improvements. This separation of concerns ensures accuracy, scalability, and easy maintenance, while enabling the system to handle complex workflows automatically and intelligently.
 
-Candidates and recruiters face several challenges in the hiring process:
+### What you created -- What's the overall architecture? 
 
-Unoptimized Resumes: Poorly formatted or incomplete resumes may not pass ATS.
+To solve these challenges, we designed specialized AI agents, each responsible for a specific step in the resume optimization workflow:
 
-Time-Consuming Manual Review: Manual comparison of resumes and job descriptions is inefficient.
+Resume Extraction Agent: Extracts structured information from resumes, even if poorly formatted or scanned.
 
-Resume-Job Mismatch: Candidates often don’t know how well their skills match job requirements.
+Resume Parsing Agent: Converts extracted text into JSON for clear representation of skills, experience, and education.
 
-Lack of Actionable Guidance: Candidates rarely receive clear suggestions to improve resumes.
+Job Description Agent: Parses the job description to identify required skills and role expectations.
 
-Need for Structured Analysis: Resumes are unstructured, making automated evaluation difficult.
+Matching Agent: Compares the candidate’s resume with the job description and computes a match score, highlighting missing skills.
 
-Solution: A multi-agent system to automate resume analysis and improvement, providing actionable insights.
+Resume Improvement Agent: Provides actionable suggestions to optimize the resume, making it ATS-friendly and recruiter-ready.
 
-Solution: AI-Powered Resume Analyzer & Job Match
-Agents & Roles
+### Demo -- Show your solution 
 
-Resume Extraction Agent
+# Sample data
+sample_resume = """
+John Deo
+Software Engineer
+Email: john@example.com
+Skills: Java, SQL 
+Experience: 2 years at ABC Corp
+Education: B.Tech Computer Science
+"""
 
-Extracts key details from resumes: skills, experience, education, achievements.
+sample_jd = "Software Developer job posting requiring Python, Java, SQL skills."
 
-Works with scanned or poorly formatted resumes.
+✅ [ResumeExtractionAgent] received input:
 
-Resume Parsing Agent
-
-Converts extracted text into structured JSON.
-
-Organizes resume data for easier analysis and matching.
-
-Job Description Agent
-
-Parses job descriptions to extract required skills and role expectations.
-
-Matching Agent
-
-Compares resume JSON with job description JSON.
-
-Generates match scores and highlights missing skills.
-
-Resume Improvement Agent
-
-Provides actionable suggestions to enhance resume content.
-
-Ensures resume is ATS-friendly and recruiter-ready.
-
-Demo Workflow
-
-Paste or upload a resume (PDF support optional).
-
-Agents process the resume step-by-step: extraction → parsing → job matching → improvement.
-
-Outputs displayed in clean JSON format:
-
-Extracted resume
-
-Parsed resume JSON
-
-Parsed job description JSON
-
-Match results (score + missing skills)
-
-Improvement suggestions
-
-Candidates can use insights to optimize resumes and apply more effectively.
-
-Tech Stack
-
-Backend: Python (Flask)
-
-AI Engine: Google Gemini (or any LLM)
-
-Frontend: Minimal/CLI for demo (JSON outputs)
-
-Outputs: JSON, optional PDF/DOCX export
-
-How to Run
-# 1. Clone the repository
-git clone https://github.com/yourusername/ai-resume-analyzer.git
-cd ai-resume-analyzer
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Set Google Gemini API key
-export GOOGLE_API_KEY="your_api_key_here"
-
-# 4. Run demo
-python demo_pipeline.py
+John Deo
+Software Engineer
+Email: john@example.com
+Skills: Java, SQL 
+Experience: 2 years at ABC Corp
+Education: B.Tech Computer Science
 
 
-Sample Output:
+✅ [ResumeParserAgent] received input:
+Here are the key details extracted from the resume text:
 
+*   **Name:** John Deo
+*   **Title/Profession:** Software Engineer
+*   **Contact:** john@example.com
+*   **Skills:** Java, SQL
+*   **Experience:** 2 years at ABC Corp
+*   **Education:** B.Tech Computer Science
+
+✅ [JobDescriptionAgent] received input:
+Software Developer job posting requiring Python, Java, SQL skills.
+
+✅ [MatchingAgent] received input:
+RESUME:
+```json
 {
-  "parsed_resume": {...},
-  "parsed_jd": {...},
-  "match_score": 95,
-  "missing_skills": ["AWS", "Docker"],
-  "improvements": ["Add summary", "Detail responsibilities"]
+  "name": "John Deo",
+  "email": "john@example.com",
+  "skills": [
+    "Java",
+    "SQL"
+  ],
+  "experience": [
+    {
+      "title": "Software Engineer",
+      "company": "ABC Corp",
+      "duration": "2 years"
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech",
+      "major": "Computer Science"
+    }
+  ]
 }
+```
 
-Benefits
+JD:
+```json
+{
+  "title": "Software Developer",
+  "required_skills": [
+    "Python",
+    "Java",
+    "SQL"
+  ]
+}
+```
 
-Saves hours of manual resume review.
+✅ [ResumeImprovementAgent] received input:
+```json
+{
+  "name": "John Deo",
+  "email": "john@example.com",
+  "skills": [
+    "Java",
+    "SQL"
+  ],
+  "experience": [
+    {
+      "title": "Software Engineer",
+      "company": "ABC Corp",
+      "duration": "2 years"
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech",
+      "major": "Computer Science"
+    }
+  ]
+}
+```
 
-Provides clear, actionable feedback to candidates.
+## 📄 Extracted Resume
+Here are the key details extracted from the resume text:
 
-Improves resume alignment with job requirements.
+*   **Name:** John Deo
+*   **Title/Profession:** Software Engineer
+*   **Contact:** john@example.com
+*   **Skills:** Java, SQL
+*   **Experience:** 2 years at ABC Corp
+*   **Education:** B.Tech Computer Science
 
-Modular agent-based design allows scalability and easy maintenance.
+## 🗂️ Parsed Resume (JSON)
+```json
+{
+  "name": "John Deo",
+  "email": "john@example.com",
+  "skills": [
+    "Java",
+    "SQL"
+  ],
+  "experience": [
+    {
+      "title": "Software Engineer",
+      "company": "ABC Corp",
+      "duration": "2 years"
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech",
+      "major": "Computer Science"
+    }
+  ]
+}
+```
+
+## 📑 Parsed Job Description (JSON)
+```json
+{
+  "title": "Software Developer",
+  "required_skills": [
+    "Python",
+    "Java",
+    "SQL"
+  ]
+}
+```
+
+## 🎯 Matching Result
+```json
+{
+  "match_score": 66,
+  "missing_skills": [
+    "Python"
+  ]
+}
+```
+
+## 🔧 Resume Improvement Suggestions
+Here are 3-5 actionable suggestions to improve the resume JSON, focusing on making it more comprehensive and useful:
+
+1.  **Add a "summary" or "objective" field:**
+    *   **Action:** Introduce a new top-level key, `"summary"`, and populate it with a concise, 2-3 sentence overview of John Deo's professional profile, highlighting key skills and career aspirations.
+    *   **Why:** This provides a quick snapshot for recruiters to understand the candidate's overall fit and goals without having to parse through the entire document. It's a standard and expected element in most resumes.
+
+    ```json
+    {
+      "name": "John Deo",
+      "email": "john@example.com",
+      "summary": "Highly motivated Software Engineer with 2 years of experience in Java and SQL development. Seeking to leverage strong problem-solving skills and a passion for building efficient software solutions in a challenging role.",
+      "skills": [
+        "Java",
+        "SQL"
+      ],
+      "experience": [
+        {
+          "title": "Software Engineer",
+          "company": "ABC Corp",
+          "duration": "2 years"
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.Tech",
+          "major": "Computer Science"
+        }
+      ]
+    }
+    ```
+
+2.  **Enhance the "skills" section with proficiency levels or categories:**
+    *   **Action:** Instead of a simple array of strings, transform the `"skills"` into an array of objects. Each object can include the skill name and an optional proficiency level (e.g., "Beginner", "Intermediate", "Advanced", "Expert") or a category (e.g., "Programming Languages", "Databases", "Tools").
+    *   **Why:** This provides more granular information about the candidate's expertise. Recruiters can quickly identify candidates with specific skill levels required for a role.
+
+    ```json
+    {
+      "name": "John Deo",
+      "email": "john@example.com",
+      "summary": "Highly motivated Software Engineer with 2 years of experience in Java and SQL development. Seeking to leverage strong problem-solving skills and a passion for building efficient software solutions in a challenging role.",
+      "skills": [
+        { "name": "Java", "proficiency": "Advanced" },
+        { "name": "SQL", "proficiency": "Intermediate" }
+      ],
+      "experience": [
+        {
+          "title": "Software Engineer",
+          "company": "ABC Corp",
+          "duration": "2 years"
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.Tech",
+          "major": "Computer Science"
+        }
+      ]
+    }
+    ```
+    *   **Alternative (Categorization):**
+    ```json
+    {
+      "name": "John Deo",
+      "email": "john@example.com",
+      "summary": "Highly motivated Software Engineer with 2 years of experience in Java and SQL development. Seeking to leverage strong problem-solving skills and a passion for building efficient software solutions in a challenging role.",
+      "skills": {
+        "programming_languages": ["Java"],
+        "databases": ["SQL"]
+      },
+      "experience": [
+        {
+          "title": "Software Engineer",
+          "company": "ABC Corp",
+          "duration": "2 years"
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.Tech",
+          "major": "Computer Science"
+        }
+      ]
+    }
+    ```
+
+3.  **Expand the "experience" objects with more detail:**
+    *   **Action:** For each experience entry, add fields like `"description"` (a bulleted list of accomplishments and responsibilities), `"startDate"` and `"endDate"` (or `"duration"` in a more structured format like `{"years": 2, "months": 0}`), and potentially `"location"`.
+    *   **Why:** This is crucial for showcasing the impact and scope of the candidate's work. Generic titles are less informative than specific achievements and quantifiable results. Structured dates are also better for parsing and comparison.
+
+    ```json
+    {
+      "name": "John Deo",
+      "email": "john@example.com",
+      "summary": "Highly motivated Software Engineer with 2 years of experience in Java and SQL development. Seeking to leverage strong problem-solving skills and a passion for building efficient software solutions in a challenging role.",
+      "skills": [
+        { "name": "Java", "proficiency": "Advanced" },
+        { "name": "SQL", "proficiency": "Intermediate" }
+      ],
+      "experience": [
+        {
+          "title": "Software Engineer",
+          "company": "ABC Corp",
+          "startDate": "2022-01-01",
+          "endDate": "2024-01-01",
+          "location": "Anytown, USA",
+          "description": [
+            "Developed and maintained Java-based applications, improving performance by 15%.",
+            "Designed and implemented SQL queries for data retrieval and manipulation, ensuring data integrity.",
+            "Collaborated with cross-functional teams to define, design, and ship new features."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.Tech",
+          "major": "Computer Science"
+        }
+      ]
+    }
+    ```
+
+4.  **Add a "projects" section:**
+    *   **Action:** Introduce a new top-level key, `"projects"`, which would be an array of objects. Each project object could include `"name"`, `"description"`, `"technologies_used"`, and a `"link"` (e.g., to GitHub).
+    *   **Why:** This is particularly valuable for demonstrating practical application of skills, especially for entry-level candidates or those looking to showcase personal initiatives.
+
+    ```json
+    {
+      "name": "John Deo",
+      "email": "john@example.com",
+      "summary": "Highly motivated Software Engineer with 2 years of experience in Java and SQL development. Seeking to leverage strong problem-solving skills and a passion for building efficient software solutions in a challenging role.",
+      "skills": [
+        { "name": "Java", "proficiency": "Advanced" },
+        { "name": "SQL", "proficiency": "Intermediate" }
+      ],
+      "experience": [
+        {
+          "title": "Software Engineer",
+          "company": "ABC Corp",
+          "startDate": "2022-01-01",
+          "endDate": "2024-01-01",
+          "location": "Anytown, USA",
+          "description": [
+            "Developed and maintained Java-based applications, improving performance by 15%.",
+            "Designed and implemented SQL queries for data retrieval and manipulation, ensuring data integrity.",
+            "Collaborated with cross-functional teams to define, design, and ship new features."
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "B.Tech",
+          "major": "Computer Science"
+        }
+      ],
+      "projects": [
+        {
+          "name": "Personal Portfolio Website",
+          "description": "Developed a responsive personal portfolio website to showcase projects and skills.",
+          "technologies_used": ["HTML", "CSS", "JavaScript"],
+          "link": "https://github.com/johndeo/portfolio"
+        }
+      ]
+    }
+### The Build -- How you created it, what tools or technologies you used.
+
+The build uses Python with a modular multi-agent architecture. Each agent leverages Google Gemini LLM for reasoning:
+
+ResumeExtractionAgent – extracts key details from resume text.
+
+ResumeParserAgent – converts extracted text into structured JSON.
+
+JobDescriptionAgent – parses job descriptions into JSON.
+
+MatchingAgent – compares resume and job description to calculate match score and missing skills.
+
+ResumeImprovementAgent – provides actionable suggestions to improve resumes.
+
+
+### If I had more time, this is what I'd do
+Add PDF upload, GUI, advanced skill scoring, project section, analytics.
